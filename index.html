@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>VÉRAINE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A portfolio concept website for a fictional fashion house called VÉRAINE. Browse an illustrated lookbook of tailoring, evening, casual and outerwear pieces, find a dress size and draft a custom order with a price estimate. Black and cream, with photos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: split hero, lookbook grid, size table beside finder, order form beside live estimate */
+:root{color-scheme:light;--bg:#f7f2ea;--panel:#fffcf7;--ink:#141210;--mute:#645d54;--line:#e2d9cb;--sun:#141210;--rose:#141210;--indigo:#141210;--on:#ffffff;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:Jost,"Century Gothic",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem)}h3{font-size:1.25rem}
+p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:18px}
+nav b{font:500 1.5rem var(--display);letter-spacing:.3em}
+nav a{color:var(--ink);text-decoration:none;margin-right:18px}nav a:hover{color:var(--rose)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-block:32px 64px}
+.hero p{color:var(--mute);max-width:44ch;margin:18px 0 26px}
+.hero svg{width:100%;height:auto}
+.btn{display:inline-block;background:var(--indigo);color:var(--on);border:1px solid var(--sun);padding:12px 22px;font:500 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--rose);color:var(--bg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding-block:48px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pic{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.look svg{display:block;width:100%;height:auto;background:var(--panel)}
+.look h3{margin-top:12px}.look p{color:var(--mute)}
+.look button{background:none;border:0;border-bottom:2px solid var(--sun);color:var(--ink);font:inherit;padding:0;margin-top:6px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-top:24px;align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+tr.hit{background:var(--sun);color:#fff}
+.box{background:var(--panel);border:1px solid var(--line);padding:22px}
+label{display:block;font-weight:500;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:16px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.total{font:500 2.4rem var(--display);font-variant-numeric:tabular-nums;margin:6px 0}
+.err{color:var(--rose);font-weight:500;margin-top:10px}
+footer{padding-block:32px;color:var(--mute);border-top:1px solid var(--line)}
+@media (max-width:800px){.hero,.two{grid-template-columns:minmax(0,1fr)}.grid{gap:14px}}
+@media (max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{border-bottom:1px solid var(--line)}
+nav .btn{padding:6px 14px}
+section{scroll-margin-top:110px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:22px;width:min(420px,calc(100% - 32px));box-sizing:border-box}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog svg{display:block;width:60%;margin:0 auto}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.link{background:none;border:0;color:var(--rose);font:inherit;cursor:pointer;text-decoration:underline}
+.page{padding-block:32px 56px;min-height:60vh}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.links a{margin:0;padding-block:4px}
+.links a[aria-current="page"]{border-bottom:2px solid var(--sun)}
+.banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:var(--panel);border:1px solid var(--line);align-items:center}
+.banner>div{padding:clamp(20px,4vw,48px)}.banner p{color:var(--mute);margin:16px 0 22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px!important}
+.trio svg,.cat svg,.split svg{display:block;width:100%;height:auto}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.cat{color:var(--ink);text-decoration:none;text-align:center;font-weight:500}
+.sec{margin-top:56px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.price{font-size:1.5rem;margin:12px 0}
+footer .links{margin-bottom:14px}footer a{color:var(--ink)}
+@media (max-width:800px){.banner,.split,.duo{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{justify-content:space-between}nav b{color:var(--sun)}
+#q{width:170px;margin:0;border-radius:99px;padding:6px 14px;background:var(--panel)}
+h2.rule{display:flex;align-items:center;gap:18px;text-align:center}h2.rule::before,h2.rule::after{content:"";flex:1;height:1px;background:var(--sun);opacity:.4}
+.hero2{position:relative;background:#ece3d4}.hero2 svg{display:block;width:100%;height:auto}
+.hero2 div{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:44%}
+.hero2 p{margin:12px 0 18px}.hero2 h1{color:var(--sun);font-style:italic}
+.cats{grid-template-columns:repeat(5,minmax(0,1fr))}.cat svg{aspect-ratio:1;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.opts select{margin:0;padding:6px;font-size:14px}
+.look .opts .btn{grid-column:1/-1;background:var(--sun);color:#fff;border:0;padding:8px;margin:0}
+.season{margin-top:56px;background:var(--sun);color:#fff;padding:40px 24px;text-align:center}.season h2{font-style:italic}.season p{margin:10px 0 18px}
+.season .btn{background:#fff;color:var(--sun)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;text-align:center}
+.news{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:40px}.news input{width:240px;max-width:100%;margin:0}
+.news form{display:flex;flex-wrap:wrap;gap:8px}
+footer{background:#141210;color:#f3ece0;border:0;margin-top:0;padding:36px 20px}
+footer a{color:#fff}.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;margin-bottom:24px}.cols a{display:block;text-decoration:none}
+@media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.perks,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}#q{width:100%}}
+@media (max-width:600px){.hero2 div{position:static;transform:none;max-width:none;padding:20px}}
+.hero2{min-height:480px}.heroimg{position:absolute;right:4%;bottom:0;height:94%;max-width:52%;object-fit:contain;object-position:bottom}
+.ph{display:block;width:100%;aspect-ratio:300/360;object-fit:contain;box-sizing:border-box;padding:6px}
+.cat .ph{aspect-ratio:1}
+@media (max-width:600px){.hero2{min-height:0}.heroimg{position:static;display:block;height:360px;width:100%;max-width:100%;padding-top:16px}}
+.hero3{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:6px;background:#ece3d4;align-items:stretch}
+.hero3 div{padding:32px 24px;align-self:center}.hero3 p{margin:14px 0 20px}.hero3 h1{font-size:clamp(2.2rem,4.5vw,3.6rem);font-style:italic}
+.hero3 img{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:top}
+.ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;padding:0;background:#ece3d4}
+.ph.cut{object-fit:contain;object-position:center;padding:6px}
+.cat .ph{aspect-ratio:3/4}
+#pbody .ph{aspect-ratio:auto;height:auto;object-fit:contain}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}#newin{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:800px){.hero3{grid-template-columns:repeat(3,minmax(0,1fr))}.hero3 div{grid-column:1/-1}.hero3 img{min-height:220px;height:220px}.grid,#newin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero4{position:relative;height:580px;overflow:hidden;background:#b3b1ad;color:#141210}
+.hero4 img{position:absolute;right:6%;top:0;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.hero4 div{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:42%}
+.hero4 h1{font-style:italic}.hero4 p{margin:14px 0 22px}
+@media (max-width:700px){.hero4{height:auto}.hero4 img{position:static;display:block;width:100%;height:440px;object-fit:cover;object-position:top;-webkit-mask-image:none;mask-image:none}.hero4 div{position:static;transform:none;max-width:none;padding:22px}}
+body{overflow-x:clip}.look p.nm{color:var(--ink);font-weight:600;margin-top:8px}
+.hero4{width:100vw;margin-left:calc(50% - 50vw);margin-top:-32px;height:600px}
+.hero4 img{position:absolute;left:0;right:auto;width:100%;height:100%;object-fit:cover;object-position:70% top;-webkit-mask-image:none;mask-image:none}
+.hero4 div{left:max(5%,calc(50% - 524px));max-width:min(42%,460px)}
+@media (max-width:700px){.hero4{height:auto}.hero4 img{position:static;height:440px}.hero4 div{left:auto;max-width:none}}
+.perks{grid-template-columns:repeat(3,minmax(0,1fr))}
+#menubtn{display:none;background:none;border:1px solid var(--line);color:var(--ink);font-size:1.3rem;line-height:1;padding:8px 12px;cursor:pointer}
+@media (max-width:800px){.perks{grid-template-columns:minmax(0,1fr)}
+nav{gap:10px}nav>a:first-child{margin-right:auto!important}#menubtn{display:block}
+nav #menu,nav #q{display:none}
+nav.open #menu{display:flex;flex-direction:column;align-items:flex-start;gap:6px;order:5;width:100%}
+nav.open #q{display:block;order:4;width:100%}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs></svg>
+<div class="wrap">
+<nav><a href="#home" style="margin:0"><b>VÉRAINE</b></a><div class="links" id="menu"><a href="#home">Home</a><a href="#shop" data-c="All">New arrivals</a><a href="#shop" data-c="Dresses">Dresses</a><a href="#shop" data-c="Tops">Tops</a><a href="#shop" data-c="Bottoms">Bottoms</a><a href="#shop" data-c="Outerwear">Outerwear</a><a href="#shop" data-c="Sets">Sets</a></div><input id="q" type="search" placeholder="Search for styles" aria-label="Search for styles"><a href="#bag" id="baglink" style="margin:0;font-weight:600">Bag (0)</a><button id="menubtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button></nav>
+<main>
+<div class="page" data-p="home">
+  <header class="hero4"><img src="photos/banner.webp" alt="Woman in an olive green maxi dress"><div><h1>Made to be remembered.</h1><p>Modern clothing for women, for work, weekends and evenings out.</p><a class="btn" href="#shop">Shop the collection</a></div></header>
+
+  <div class="sec"><h2 class="rule">Shop by category</h2><div class="cats" id="cats"></div></div>
+  <div class="sec"><h2 class="rule">New arrivals</h2><div class="grid" id="newin" style="margin-top:18px"></div></div>
+  <div class="season"><h2>The layering edit</h2><p>Coats, jackets and sets for a sharp finish.</p><a class="btn" href="#shop" data-c="Outerwear">See outerwear</a></div>
+  <div class="perks"><div><b>Made to measure</b><br><a class="link" href="#custom">Custom orders</a></div><div><b>Find your fit</b><br><a class="link" href="#sizes">Size guide</a></div><div><b>Questions?</b><br><a class="link" href="#contact">Contact us</a></div></div>
+  <div class="box news"><div><h3>Join the VÉRAINE list</h3><p>News about new collections.</p></div><form name="newsletter" method="POST" data-netlify="true" id="nform" novalidate><input type="hidden" name="form-name" value="newsletter"><input id="nmail" name="email" type="email" placeholder="Your email address" aria-label="Your email address"><button class="btn">Subscribe</button></form><p id="nout" role="status"></p></div>
+</div>
+<div class="page" data-p="shop" hidden><h1>Shop</h1><div class="chips" id="chips"></div>
+  <label style="max-width:240px">Sort<select id="sort"><option value="">Featured</option><option value="up">Price: low to high</option><option value="down">Price: high to low</option></select></label>
+  <div class="grid" id="grid"></div></div>
+<div class="page" data-p="item" hidden><p><a class="link" href="#shop">Back to shop</a></p>
+  <div class="split"><div class="look" id="pbody"></div><div><h2 id="pname"></h2><p class="price" id="pprice"></p>
+  <label>Size<select id="psize"></select></label><div class="acts"><button class="btn" id="add">Add to bag</button><button class="link" id="custombtn">Order it custom</button><a class="link" href="#sizes">Size guide</a></div><p id="added" role="status" style="margin-top:12px"></p></div></div>
+  <div class="sec"><h2>You may also like</h2><div class="grid" id="also" style="margin-top:18px"></div></div></div>
+<div class="page" data-p="bag" hidden><h1>Your bag</h1><div id="blist" style="margin-top:20px"></div><p style="margin-top:16px">This is a demo, so there is no checkout or payment.</p><p style="margin-top:12px"><a class="btn" href="#shop">Keep shopping</a></p></div>
+<div class="page" data-p="sizes" hidden><h1>Size guide</h1>
+<div class="chips"><button id="u-cm" aria-pressed="true">Centimetres</button><button id="u-in" aria-pressed="false">Inches</button></div>
+  <div class="two">
+    <div class="scroll"><table><thead><tr><th>UK size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <form class="box" id="finder" novalidate>
+      <h3>Find my size</h3>
+      <p>Enter your measurements in <span id="unitname">centimetres</span>.</p>
+      <div class="row">
+        <label>Bust<input id="bust" type="number" inputmode="decimal" min="1"></label>
+        <label>Waist<input id="waist" type="number" inputmode="decimal" min="1"></label>
+        <label>Hips<input id="hips" type="number" inputmode="decimal" min="1"></label>
+      </div>
+      <button class="btn">Show my size</button>
+      <p id="sizeout" role="status" style="margin-top:12px"></p>
+    </form>
+  </div>
+</div>
+<div class="page" data-p="custom" hidden><h1>Custom order</h1>
+<div class="two">
+    <form name="custom-order" method="POST" data-netlify="true" id="orderform" class="box" novalidate><input type="hidden" name="form-name" value="custom-order"><input type="hidden" name="style" id="stylename"><input type="hidden" name="estimate" id="estval">
+      <label>Your name<input id="name" name="name" autocomplete="name"></label>
+      <label>Phone number<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label>Style<select id="style" name="style-number"></select></label>
+      <label>Size<select id="size" name="size"></select></label>
+      <label>Date you need it<input id="date" name="date-needed" type="date"></label>
+      <label><input type="checkbox" id="lining" name="lining" style="display:inline;width:auto;margin-right:8px">Full lining (+$10)</label>
+      <label>Notes for the tailor<textarea id="notes" name="notes" rows="3" placeholder="Sleeve length, neckline, colours"></textarea></label>
+      <button class="btn">Review my order</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <aside class="box" aria-live="polite">
+      <h3>Your estimate</h3>
+      <p class="total" id="total"></p>
+      <p id="detail"></p>
+      <p id="summary" style="margin-top:14px"></p>
+    </aside>
+  </div>
+</div>
+<div class="page" data-p="about" hidden><h1>About VÉRAINE</h1><div class="split" style="margin-top:24px"><div><p>VÉRAINE designs clothing for women who want clean lines and a good fit.</p><p style="margin-top:14px">The collection covers dresses, eveningwear, tops, trousers, skirts, tailoring and outerwear. Any style can be cut to your measurements.</p></div><div class="box"><h3>How custom orders work</h3><ol><li>Pick a style.</li><li>Send your size and the date you need it.</li><li>We confirm the details before sewing.</li></ol></div></div></div>
+<div class="page" data-p="contact" hidden><h1>Contact us</h1><form name="contact" method="POST" data-netlify="true" id="cform" class="box" novalidate style="max-width:520px;margin-top:20px"><input type="hidden" name="form-name" value="contact"><label>Your name<input id="cname" name="name" autocomplete="name"></label><label>Email<input id="cmail" name="email" type="email" autocomplete="email"></label><label>Message<textarea id="cmsg" name="message" rows="4"></textarea></label><button class="btn">Send message</button><p id="cout" role="status" style="margin-top:12px"></p></form></div>
+</main>
+<footer><div class="cols"><div><h3>VÉRAINE</h3><p>Timeless clothing for women.</p></div><div><b>Shop</b><a href="#shop" data-c="Dresses">Dresses</a><a href="#shop" data-c="Tops">Tops</a><a href="#shop" data-c="Bottoms">Bottoms</a><a href="#shop" data-c="Outerwear">Outerwear</a><a href="#shop" data-c="Sets">Sets</a></div><div><b>Help</b><a href="#contact">Contact us</a><a href="#sizes">Size guide</a><a href="#custom">Custom order</a></div><div><b>About</b><a href="#about">Our story</a></div></div>VÉRAINE is a fictional brand made as a portfolio piece. Prices are examples and no payment is taken. Forms are received by the site owner.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+async function send(f,out,done){
+ out.textContent='Sending...';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+  if(!r.ok)throw 0;out.textContent=done;f.reset()}
+ catch(e){out.textContent='That did not send. Please try again.'}
+}
+const naira=n=>'$'+n.toLocaleString('en-US');
+const looks=[
+ ['Amara halter gown','Dresses','burnt orange rust halter gown','dress',65,'photos/dress-amber.webp'],
+ ['Olivia maxi dress','Dresses','olive green maxi dress','dress',85,'photos/dress-olive.webp'],
+ ['Riviera striped shirt','Tops','blue white striped shirt','top',42,'photos/shirt-striped.webp'],
+ ['Noir wide-leg jeans','Bottoms','black wide leg jeans','trousers',48,'photos/jeans-black.webp'],
+ ['Harlow plaid skirt','Bottoms','brown blue plaid skirt black top','skirt',60,'photos/skirt-plaid.webp'],
+ ['Nova cropped jacket','Outerwear','black cropped leather jacket','coat',95,'photos/jacket-cropped.webp'],
+ ['Rue leather jacket','Outerwear','black oversized leather jacket','coat',110,'photos/jacket-leather.webp'],
+ ['Merlot coat set','Sets','burgundy coat trousers suit','suit',195,'photos/suit-burgundy.webp'],
+ ['Mocha layered set','Sets','brown coat trousers knit','suit',185,'photos/coat-brown.webp'],
+ ['Ivy off-shoulder top','Tops','white off shoulder top','top',35,'photos/top-offshoulder.webp'],
+ ['Ruby satin blouse','Tops','burgundy wine satin blouse','top',45,'photos/top-satin.webp'],
+ ['Pearl ribbed knit','Tops','white ribbed knit top','top',38,'photos/top-ribbed.webp'],
+ ['Celeste midi dress','Dresses','burgundy wine midi dress','dress',75,'photos/dress-burgundy.webp'],
+ ['Vesper evening gown','Dresses','black evening gown','dress',125,'photos/dress-black.webp'],
+ ['Indigo wrap skirt','Bottoms','blue denim maxi skirt','skirt',52,'photos/skirt-denim.webp'],
+ ['Ash cargo jeans','Bottoms','grey cargo jeans','trousers',55,'photos/jeans-cargo.webp'],
+ ['Sloane tailored trousers','Bottoms','black tailored trousers','trousers',50,'photos/trousers-black.webp'],
+ ['Cocoa trench coat','Outerwear','dark brown trench coat','coat',140,'photos/coat-trench.webp'],
+ ['Sienna belted jacket','Outerwear','burgundy leather belted jacket','coat',115,'photos/jacket-burgundy.webp'],
+ ['Regent ivory suit','Sets','cream white trouser suit','suit',205,'photos/suit-cream.webp'],
+ ['Luna knit set','Sets','grey beige knit sweater skirt set','suit',98,'photos/set-knit.webp']];
+const cats=['Dresses','Tops','Bottoms','Outerwear','Sets'];
+const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
+const UK=['UK 6','UK 8','UK 10','UK 12','UK 14','UK 16','UK 18'];
+const art=l=>`<img class="ph${l[5].includes('teal')?' cut':''}" src="${l[5]}" alt="${l[2]}">`;
+const card=i=>`<div class="look" data-card="${i}"><a class="pic" href="#item-${i}" aria-label="View ${looks[i][0]}">${art(looks[i])}</a><p class="nm">${looks[i][0]}</p><p>${naira(looks[i][4])}</p><div class="opts"><select aria-label="Size" style="grid-column:1/-1">${opts(UK)}</select><button class="btn" data-add>Add to bag</button></div></div>`;
+let filter='All',bag=[],open=0;
+function draw(){
+ $('chips').innerHTML=['All',...cats].map(c=>`<button aria-pressed="${c===filter}">${c}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ let ids=looks.map((l,i)=>i).filter(i=>{const l=looks[i];return (filter==='All'||l[1]===filter)&&`${l[0]} ${l[1]} ${l[2]}`.toLowerCase().includes(q)});
+ const v=$('sort').value;if(v)ids.sort((a,b)=>(looks[a][4]-looks[b][4])*(v==='up'?1:-1));
+ $('grid').innerHTML=ids.length?ids.map(card).join(''):'<p>No styles match your search.</p>';
+}
+$('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.textContent;draw()}};
+$('sort').onchange=draw;
+$('cats').innerHTML=cats.map((c,i)=>`<a class="cat" href="#shop" data-c="${c}">${art(looks.find(l=>l[1]===c),i)}${c}</a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(a){filter=a.dataset.c;$('q').value='';draw()}
+ const b=e.target.closest('[data-add]');if(b){const c=b.closest('[data-card]'),[size,col]=c.querySelectorAll('select');bag.push([+c.dataset.card,size.value+(col&&col.value?', '+col.value:'')]);showbag();b.textContent='Added'}});
+document.addEventListener('change',e=>{if(!e.target.matches('.col'))return;const c=e.target.closest('[data-card]'),i=+c.dataset.card,l=[...looks[i]];l[2]=swatches[e.target.value]||l[2];c.querySelector('.pic').innerHTML=art(l,i)});
+$('q').oninput=()=>{filter='All';draw();if(location.hash!=='#shop')location.hash='shop'};
+$('nform').onsubmit=e=>{e.preventDefault();/.+@.+\..+/.test($('nmail').value)?send($('nform'),$('nout'),'You are signed up. Thank you.'):$('nout').textContent='Enter a valid email address.'};
+$('newin').innerHTML=[13,19,18,10].map(card).join('');
+function showbag(){
+ $('baglink').textContent=`Bag (${bag.length})`;
+ $('blist').innerHTML=bag.length?bag.map((b,k)=>`<div class="line"><span>${looks[b[0]][0]}, ${b[1]}</span><span>${naira(looks[b[0]][4])} <button class="link" data-k="${k}">Remove</button></span></div>`).join('')+`<p><b>Total ${naira(bag.reduce((t,b)=>t+looks[b[0]][4],0))}</b></p>`:'<p>Your bag is empty.</p>';
+}
+$('blist').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){bag.splice(+k,1);showbag()}};
+$('add').onclick=()=>{bag.push([open,$('psize').value]);showbag();$('added').textContent='Added to your bag.'};
+$('custombtn').onclick=()=>{$('style').value=open;$('size').value=$('psize').value;estimate();location.hash='custom'};
+$('cform').onsubmit=e=>{e.preventDefault();const ok=$('cname').value.trim()&&/.+@.+\..+/.test($('cmail').value)&&$('cmsg').value.trim();ok?send($('cform'),$('cout'),'Message sent. Thank you.'):$('cout').textContent='Add your name, a valid email and a message.'};
+function route(){
+ let [p,n]=location.hash.slice(1).split('-');
+ if(p==='item'&&looks[n]){open=+n;const l=looks[open];$('pbody').innerHTML=art(l,open);$('pname').textContent=l[0];$('pprice').textContent=naira(l[4]);$('added').textContent='';
+  $('also').innerHTML=looks.map((x,i)=>i).filter(i=>i!==open&&looks[i][1]===l[1]).slice(0,4).map(card).join('')}
+ else if(p==='item'||!document.querySelector(`[data-p="${p}"]`))p='home';
+ document.querySelectorAll('.page').forEach(d=>d.hidden=d.dataset.p!==p);
+ document.querySelectorAll('#menu a').forEach(a=>a.removeAttribute('aria-current'));
+ const cur=p==='home'&&document.querySelector('#menu a[href="#home"]');if(cur)cur.setAttribute('aria-current','page');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+const sizes=[[6,80,62,88],[8,84,66,92],[10,88,70,96],[12,92,74,100],[14,97,79,105],[16,102,84,110],[18,108,90,116]];
+let inch=false,hit=null;
+function table(){
+ $('rows').innerHTML=sizes.map(s=>`<tr class="${s[0]===hit?'hit':''}"><td>${s[0]}</td>${s.slice(1).map(v=>`<td>${inch?(v/2.54).toFixed(1):v}</td>`).join('')}</tr>`).join('');
+}
+function unit(i){
+ if(i===inch)return;inch=i;
+ ['bust','waist','hips'].forEach(k=>{const v=+$(k).value;if(v)$(k).value=(i?v/2.54:v*2.54).toFixed(1)});
+ $('u-cm').setAttribute('aria-pressed',!i);$('u-in').setAttribute('aria-pressed',i);
+ $('unitname').textContent=i?'inches':'centimetres';table();
+}
+$('u-cm').onclick=()=>unit(false);$('u-in').onclick=()=>unit(true);
+$('finder').onsubmit=e=>{
+ e.preventDefault();
+ const m=['bust','waist','hips'].map(k=>+$(k).value*(inch?2.54:1));
+ hit=null;
+ if(m.some(v=>!(v>0))){$('sizeout').textContent='Enter all three measurements.';return table()}
+ const s=sizes.find(s=>m.every((v,j)=>v<=s[j+1]+.2));
+ if(s){hit=s[0];$('size').value='UK '+s[0];$('sizeout').textContent=`Your size is UK ${s[0]}. We added it to the order form.`;estimate()}
+ else{$('size').value='Made to my measurements';$('sizeout').textContent='You are outside the chart, so we would cut to your measurements.';estimate()}
+ table();
+};
+
+$('style').innerHTML=looks.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join('');
+$('size').innerHTML=sizes.map(s=>`<option>UK ${s[0]}</option>`).join('')+'<option>Made to my measurements</option>';
+const soon=new Date();soon.setDate(soon.getDate()+5);
+$('date').min=new Date(soon-soon.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function estimate(){
+ const l=looks[$('style').value];
+ const rush=$('date').value&&(new Date($('date').value)-Date.now())/864e5<14;
+ const custom=$('size').value.startsWith('Made'),lin=$('lining').checked;
+ const total=l[4]+(custom?15:0)+(lin?10:0)+(rush?20:0);
+ $('total').textContent=naira(total);
+ $('detail').textContent=[`${l[0]} ${naira(l[4])}`,custom&&'custom fit $15',lin&&'lining $10',rush&&'rush fee $20 (under 2 weeks)'].filter(Boolean).join(' + ');
+ $('summary').textContent='';
+}
+$('orderform').oninput=estimate;
+$('orderform').onsubmit=e=>{
+ e.preventDefault();estimate();
+ const n=$('name').value.trim(),p=$('phone').value.replace(/\D/g,''),d=$('date').value;
+ const msg=!n?'Add your name.':p.length<10?'Enter a phone number with at least 10 digits.':!d?'Choose the date you need it.':d<$('date').min?'Choose a date at least 5 days from today.':'';
+ $('err').textContent=msg;
+ if(!msg){$('stylename').value=looks[$('style').value][0];$('estval').value=$('total').textContent;send($('orderform'),$('summary'),'Order request sent. Thank you.')}
+};
+$('psize').innerHTML=sizes.map(s=>`<option>UK ${s[0]}</option>`).join('');
+const menu=open=>{document.querySelector('nav').classList.toggle('open',open);$('menubtn').setAttribute('aria-expanded',open)};
+$('menubtn').onclick=()=>menu(!document.querySelector('nav').classList.contains('open'));
+document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('hashchange',route);
+draw();table();estimate();showbag();route();
+</script>
+
+</html>
